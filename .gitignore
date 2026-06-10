@@ -1,0 +1,2 @@
+level1_baremetal/*.o
+level1_baremetal/kernel.elf
