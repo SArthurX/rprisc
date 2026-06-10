@@ -6,10 +6,16 @@ _start:
     csrw mstatus, zero
     csrw mie, zero
 
-    # Read hart ID (CPU ID)
+    # Read hart ID (CPU ID) first
     csrr a0, mhartid
-    li t0, 0
-    beq a0, t0, boot_core0
+
+    # addi t0, x0, 0 => same function. li is more readable。
+    # x0 is Ground register so it always returns 0
+    # so it will set t0 to be 0.
+    li t0, 0 
+
+    # if a0 equals to t0, then jump to _core0
+    beq a0, t0, boot_core0 
 
     # For Core 1 (and others), wait until Core 0 sets bss_cleared
 wait_for_bss:

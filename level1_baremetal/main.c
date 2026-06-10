@@ -5,6 +5,8 @@
 #define UART0_THR  ((volatile uint8_t *)(UART0_BASE + 0))
 #define UART0_LSR  ((volatile uint8_t *)(UART0_BASE + 5))
 
+#define LSR_THRE 0x20
+
 // CLINT address on QEMU RISC-V virt machine
 #define CLINT_BASE 0x02000000
 #define CLINT_MSIP(hart) ((volatile uint32_t *)(CLINT_BASE + 4 * (hart)))
@@ -17,7 +19,7 @@ volatile uint32_t sync_flag = 0;
 
 void uart_putc(char c) {
     // Wait for Transmit Holding Register Empty
-    while ((*UART0_LSR & 0x20) == 0);
+    while ((*UART0_LSR & LSR_THRE) == 0);
     *UART0_THR = c;
 }
 

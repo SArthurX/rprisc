@@ -20,6 +20,9 @@ kernel.elf: start.o main.o link.ld
 
 run: kernel.elf
 	qemu-system-riscv64 -M virt -smp 2 -nographic -bios none -kernel kernel.elf
+# smp = # cores
+# nographic = no GUI
+# bios none = no BIOS
 
 clean:
 	rm -f *.o kernel.elf
