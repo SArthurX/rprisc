@@ -1,2 +1,2 @@
-level1_baremetal/*.o
-level1_baremetal/kernel.elf
+*.o
+**/kernel.elf

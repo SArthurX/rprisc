@@ -129,6 +129,7 @@ graph TD
 | :--- | :--- | :--- | :--- |
 | 2026-06-10 | 已選定 RISC-V `virt` 平台 | 規劃完成，決定從 RISC-V 開始以利對應 Milk-V Duo 架構與學習 RISC-V ISA | 準備 RISC-V 交叉編譯器與 QEMU 環境，並設計 Level 1 Bare-metal 雙核引導 |
 | 2026-06-10 | 已完成 **Level 1: 雙核 Bare-metal 啟動與 IPI** | 成功使用 QEMU 模擬雙核心啟動，並透過 CLINT 傳送處理器間中斷 (IPI)。中斷先於 `main_core1` 執行的順序驗證了 RISC-V 的非同步中斷特性 | 進行 **Level 2: 共享記憶體與環形緩衝區** 的無鎖佇列資料傳輸實作 |
+| 2026-06-10 | 已建立 **Level 2: 共享記憶體與環形緩衝區** 程式碼與教學 | 完成了 SPSC 無鎖環形佇列與記憶體屏障機制（Memory Barrier）的程式碼框架設計，並編寫了詳細解說文件。 | 由使用者在終端機編譯並執行 Level 2，觀察緩衝區「滿」與「空」的輪詢交替狀態。 |
 
 ---
 *提示：本學習路徑已記錄在工作區的 [qemu_heterogeneous_learning_path.md](file:///home/lilin/sx/kerq/qemu_heterogeneous_learning_path.md)，我們將隨時追蹤並更新你的學習進度。*
